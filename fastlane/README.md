@@ -65,11 +65,11 @@ advertising. Answer "Yes, we collect data" and declare:
 | Identifiers › User ID | Yes | No | App Functionality | The username |
 | Usage Data › Product Interaction | No | No | Analytics | Page views counted by our self-hosted Plausible, without cookies or stored IP addresses |
 | Diagnostics › Other Diagnostic Data | Yes | No | App Functionality | Server error reports to our self-hosted Bugsink: the failed request, the account number and username; a failed save can include its health details |
+| Diagnostics › Crash Data | No | No | App Functionality | Crash and hang reports from the app to the same Bugsink: the stack trace and technical details such as the app version, device model, iOS version and free memory, without the username, health data, screen content or IP address |
 
 Not collected: contact info (no email, name or phone), location, financial
 info, contacts, browsing or search history, purchases, sensitive info beyond
-health, crash data from the app (it has no crash SDK; Apple's own crash
-reports don't count), device or advertising identifiers.
+health, device or advertising identifiers.
 
 "Linked to the user" is the conservative answer: there's no email or real
 name, but everything belongs to an account. `Cluster Headache

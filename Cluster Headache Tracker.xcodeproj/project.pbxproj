@@ -10,6 +10,7 @@
 		CA11F0000000000000000015 /* Cluster Headache Tracker Widgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CA11F0000000000000000001 /* Cluster Headache Tracker Widgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DB8561302CC2883A003309C3 /* HotwireNative in Frameworks */ = {isa = PBXBuildFile; productRef = DB85612F2CC2883A003309C3 /* HotwireNative */; };
 		DBF100012F1000010000001 /* BridgeComponents in Frameworks */ = {isa = PBXBuildFile; productRef = DBF100112F1000010000001 /* BridgeComponents */; };
+		CA11F0000000000000000031 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = CA11F0000000000000000033 /* Sentry */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -124,6 +125,7 @@
 			files = (
 				DBF100012F1000010000001 /* BridgeComponents in Frameworks */,
 				DB8561302CC2883A003309C3 /* HotwireNative in Frameworks */,
+				CA11F0000000000000000031 /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -215,6 +217,7 @@
 			packageProductDependencies = (
 				DB85612F2CC2883A003309C3 /* HotwireNative */,
 				DBF100112F1000010000001 /* BridgeComponents */,
+				CA11F0000000000000000033 /* Sentry */,
 			);
 			productName = "Cluster Headache Tracker";
 			productReference = DB8560FA2CC28605003309C3 /* Cluster Headache Tracker.app */;
@@ -307,6 +310,7 @@
 			packageReferences = (
 				DB85612E2CC2883A003309C3 /* XCRemoteSwiftPackageReference "hotwire-native-ios" */,
 				DBF100032F1000010000001 /* XCRemoteSwiftPackageReference "bridge-components" */,
+				CA11F0000000000000000032 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DB8560FB2CC28605003309C3 /* Products */;
@@ -788,6 +792,14 @@
 				minimumVersion = 0.14.0;
 			};
 		};
+		CA11F0000000000000000032 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.38.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -800,6 +812,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = DBF100032F1000010000001 /* XCRemoteSwiftPackageReference "bridge-components" */;
 			productName = BridgeComponents;
+		};
+		CA11F0000000000000000033 /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CA11F0000000000000000032 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

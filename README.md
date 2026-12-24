@@ -84,7 +84,7 @@ Cluster Headache Tracker iOS is released under the [GNU General Public License v
 
 ## 🔒 Privacy
 
-This iOS app provides access to the same web application as the browser version, under the same [privacy policy](https://clusterheadachetracker.com/privacy-policy). It contains no analytics, crash reporting or tracking SDK. The attack status shown in widgets and the Live Activity stays on the device and is removed when you sign out.
+This iOS app provides access to the same web application as the browser version, under the same [privacy policy](https://clusterheadachetracker.com/privacy-policy). It contains no analytics or tracking SDK. When the app crashes or stops responding, it sends a report to our own error tracker (errors.plenty.is, on our server in Germany) with the [Sentry SDK](https://github.com/getsentry/sentry-cocoa): what the app's code was doing, with technical details such as the app version, device model, iOS version and free memory. Reports leave out your username, your logs, what's on the screen and your IP address. The attack status shown in widgets and the Live Activity stays on the device and is removed when you sign out.
 
 ## 🍕 Support the Project
 
