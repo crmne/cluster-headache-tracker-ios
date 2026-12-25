@@ -17,7 +17,7 @@ final class StoreScreenshotsUITests: XCTestCase {
     }
 
     /// Light mode: the attack screen, an attack in progress, the logs, charts,
-    /// medications and the timeline. The account comes with an attack in
+    /// medications and everything logged. The account comes with an attack in
     /// progress; the attack screen only shows once that has ended, so it's last.
     @MainActor
     func testStoreScreenshots() throws {
@@ -44,15 +44,15 @@ final class StoreScreenshotsUITests: XCTestCase {
 
         tab("Logs")
         sleep(2)
-        let timeline = app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", "Timeline")).firstMatch
-        XCTAssertTrue(timeline.waitForExistence(timeout: 10), "No Timeline link")
-        for _ in 0 ..< 6 where !timeline.isHittable {
+        let everything = app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", "Everything")).firstMatch
+        XCTAssertTrue(everything.waitForExistence(timeout: 10), "No Everything link")
+        for _ in 0 ..< 6 where !everything.isHittable {
             app.webViews.firstMatch.swipeDown()
             sleep(1)
         }
-        timeline.tap()
+        everything.tap()
         waitForPage(with: "Yesterday")
-        capture("7_timeline")
+        capture("7_everything")
 
         app.open(URL(string: "clusterheadachetracker://current_attack")!)
         waitForPage(with: "Add notes or another medication")
