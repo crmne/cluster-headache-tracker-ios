@@ -1,7 +1,7 @@
 # Takes the App Store screenshots on the simulators App Store Connect asks for,
 # from the Rails app's main branch with a made-up patient. Run it by hand
 # (Actions > Store screenshots), then copy the images it keeps into
-# fastlane/screenshots/en-US. It also runs the unit tests and the signed-in tour.
+# fastlane/screenshots/en-US. It also runs the signed-in tour, and the unit tests.
 name: Store screenshots
 
 on:
@@ -13,6 +13,26 @@ permissions:
   contents: read
 
 jobs:
+  unit-tests:
+    name: Unit tests
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run the unit tests
+        run: |
+          udid=$(xcrun simctl list devices available -j | python3 -c "import json,sys; r=json.load(sys.stdin)['devices']; print([d['udid'] for k in sorted(r) for d in r[k] if 'iOS' in k and d['name'] == 'iPhone 17 Pro'][-1])")
+          options=(-project "Cluster Headache Tracker.xcodeproj" -scheme "Cluster Headache Tracker" -destination "platform=iOS Simulator,id=$udid")
+          xcodebuild build-for-testing "${options[@]}" -quiet
+          # Booted and settled first: on a busy Mac the app otherwise starts too slowly to reach the test runner
+          xcrun simctl boot "$udid" || true
+          xcrun simctl bootstatus "$udid" -b >/dev/null
+          xcodebuild test-without-building "${options[@]}" -only-testing:"Cluster Headache TrackerTests" \
+            -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/unit.xcresult" -quiet || failed=1
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/unit.xcresult"
+          exit ${failed:-0}
+
   screenshots:
     name: ${{ matrix.device }}
     runs-on: macos-26
@@ -79,7 +99,7 @@ jobs:
           FAILURES_DIR: ${{ runner.temp }}/failures
         run: Scripts/store-screenshots.sh http://localhost:3078 "${{ steps.simulator.outputs.udid }}"
 
-      - name: Run the unit tests and the signed-in tour
+      - name: Run the signed-in tour
         if: always() && steps.simulator.outputs.udid
         working-directory: ios
         run: |
@@ -88,7 +108,6 @@ jobs:
           TEST_RUNNER_CHT_DEMO_PASSWORD="$DEMO_PASSWORD" \
             xcodebuild test -project "Cluster Headache Tracker.xcodeproj" -scheme "Cluster Headache Tracker" \
               -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
-              -only-testing:"Cluster Headache TrackerTests" \
               -only-testing:"Cluster Headache TrackerUITests/SignedInTourUITests" \
               -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/tour.xcresult" -quiet || failed=1
           xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/tour.xcresult"

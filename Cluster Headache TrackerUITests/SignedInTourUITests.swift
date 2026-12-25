@@ -39,17 +39,17 @@ final class SignedInTourUITests: XCTestCase {
 
         signIn(username: username, password: password)
 
-        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 30))
+        XCTAssertTrue(app.tabButton("Logs").waitForExistence(timeout: 60))
         sleep(4)
         capture("01-dashboard")
 
         openLogDetail()
 
-        app.tabBars.buttons["Charts"].tap()
+        app.tabButton("Charts").tap()
         sleep(10)
         capture("05-charts")
 
-        app.tabBars.buttons["New"].tap()
+        app.tabButton("New").tap()
         sleep(5)
         capture("06-new-log-sheet")
         closeSheet()
@@ -64,7 +64,7 @@ final class SignedInTourUITests: XCTestCase {
         capture("08-current-attack")
         closeSheet()
 
-        app.tabBars.buttons["Logs"].tap()
+        app.tabButton("Logs").tap()
         sleep(3)
         XCUIDevice.shared.press(.home)
         sleep(3)

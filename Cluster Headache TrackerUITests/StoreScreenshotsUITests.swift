@@ -24,25 +24,22 @@ final class StoreScreenshotsUITests: XCTestCase {
         try launchSignedIn()
 
         app.open(URL(string: "clusterheadachetracker://current_attack")!)
-        XCTAssertTrue(app.webViews.buttons["End attack"].waitForExistence(timeout: 30))
-        sleep(2)
+        waitForPage(with: "Add notes or another medication")
         capture("2_current_attack")
         closeSheet()
 
         tab("Logs")
-        sleep(3)
+        waitForPage(with: "This week")
         capture("3_logs")
 
         tab("Charts")
-        XCTAssertTrue(app.navigationBars["Charts"].waitForExistence(timeout: 30))
-        sleep(4)
+        waitForPage(with: "Attacks per week")
         capture("4_charts")
         scroll(2)
         capture("5_more_charts")
 
         tab("Medications")
-        XCTAssertTrue(app.navigationBars["Medications"].waitForExistence(timeout: 30))
-        sleep(3)
+        waitForPage(with: "For attacks")
         capture("6_medications")
 
         tab("Logs")
@@ -54,14 +51,16 @@ final class StoreScreenshotsUITests: XCTestCase {
             sleep(1)
         }
         timeline.tap()
-        sleep(5)
+        waitForPage(with: "Yesterday")
         capture("7_timeline")
 
         app.open(URL(string: "clusterheadachetracker://current_attack")!)
-        let end = app.webViews.buttons["End attack"]
-        XCTAssertTrue(end.waitForExistence(timeout: 30))
+        waitForPage(with: "Add notes or another medication")
+        // The page behind the sheet has a button to end the attack too, out of reach.
+        let ends = app.webViews.buttons.matching(NSPredicate(format: "label == %@", "End attack"))
+        let end = try XCTUnwrap(ends.allElementsBoundByIndex.last { $0.isHittable }, "No way to end the attack")
         end.tap()
-        XCTAssertTrue(end.waitForNonExistence(timeout: 30), "The attack didn't end")
+        XCTAssertTrue(element("Add notes or another medication").waitForNonExistence(timeout: 60), "The attack didn't end")
         sleep(3)
         // Ending it opens the questions about how it went: a fresh start skips them.
         app.terminate()
@@ -69,8 +68,7 @@ final class StoreScreenshotsUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Headache Logs"].waitForExistence(timeout: 60), "No logs after starting again")
         sleep(3)
         tab("New")
-        XCTAssertTrue(app.webViews.staticTexts["Tap your pain level"].waitForExistence(timeout: 30))
-        sleep(2)
+        waitForPage(with: "Tap your pain level")
         capture("1_start_attack")
     }
 
@@ -81,8 +79,7 @@ final class StoreScreenshotsUITests: XCTestCase {
         try launchSignedIn()
 
         tab("New")
-        XCTAssertTrue(app.webViews.staticTexts["Tap your pain level"].waitForExistence(timeout: 30))
-        sleep(2)
+        waitForPage(with: "Tap your pain level")
         capture("8_start_attack_dark")
     }
 
@@ -148,26 +145,31 @@ final class StoreScreenshotsUITests: XCTestCase {
     /// and later; scroll back up until the tab is there again.
     @MainActor
     private func tab(_ title: String) {
-        if !tabButton(title).exists {
+        if !app.tabButton(title).exists {
             // Tapping the status bar scrolls the page back to the top.
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.01)).tap()
             sleep(2)
         }
-        for _ in 0 ..< 8 where !tabButton(title).exists {
+        for _ in 0 ..< 8 where !app.tabButton(title).exists {
             let webView = app.webViews.firstMatch
             webView.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
                 .press(forDuration: 0.05, thenDragTo: webView.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75)))
             sleep(1)
         }
-        tabButton(title).tap()
+        app.tabButton(title).tap()
     }
 
-    /// iPad's floating tab bar on iOS 26 and later isn't a tab bar to XCUITest,
-    /// only buttons.
+    /// Pages take their time from a development server on a busy machine. Once the
+    /// text is there, a moment for the fonts and the bars to settle.
     @MainActor
-    private func tabButton(_ title: String) -> XCUIElement {
-        let inTabBar = app.tabBars.buttons[title]
-        return inTabBar.exists ? inTabBar : app.buttons[title].firstMatch
+    private func waitForPage(with text: String) {
+        XCTAssertTrue(element(text).waitForExistence(timeout: 120), "No page with \(text)")
+        sleep(3)
+    }
+
+    @MainActor
+    private func element(_ text: String) -> XCUIElement {
+        app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label == %@", text)).firstMatch
     }
 
     /// Drags the page by whole steps from the same spot, so every run frames the same content.
@@ -175,10 +177,11 @@ final class StoreScreenshotsUITests: XCTestCase {
     private func scroll(_ steps: Int) {
         let webView = app.webViews.firstMatch
         for _ in 0 ..< steps {
-            // Along the edge, so the drag never lands on a chart and raises its tooltip.
+            // Along the edge, so the drag never lands on a chart and raises its tooltip,
+            // and without resting first, which would select text.
             let start = webView.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.78))
             let end = webView.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.29))
-            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
+            start.press(forDuration: 0, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.3)
             sleep(2)
         }
     }
