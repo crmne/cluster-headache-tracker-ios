@@ -13,7 +13,8 @@ synthetic `screenshots` account, never real data. In the Rails app:
     DEMO_PASSWORD=... bin/rails demo:reset
   bin/rails server -p 3078
 
-Images land in fastlane/screenshots/en-US, named after the device.
+Images land in fastlane/screenshots/en-US, named after the device. With
+FAILURES_DIR set, a failed run leaves what it saw there.
 EOF
 }
 
@@ -55,7 +56,13 @@ for udid in "$@"; do
       xcodebuild test -project "$root/Cluster Headache Tracker.xcodeproj" -scheme "Cluster Headache Tracker" \
         -destination "platform=iOS Simulator,id=$udid" \
         -only-testing:"Cluster Headache TrackerUITests/StoreScreenshotsUITests/$test_name" \
-        -parallel-testing-enabled NO -resultBundlePath "$bundle" -quiet
+        -parallel-testing-enabled NO -resultBundlePath "$bundle" -quiet || {
+      xcrun xcresulttool get test-results summary --path "$bundle" || true
+      if [[ -n "${FAILURES_DIR:-}" ]]; then
+        xcrun xcresulttool export attachments --path "$bundle" --output-path "$FAILURES_DIR" || true
+      fi
+      exit 1
+    }
 
     xcrun xcresulttool export attachments --path "$bundle" --output-path "$work/$udid-$appearance" >/dev/null
     python3 - "$work/$udid-$appearance" "$out" "$name" <<'PY'

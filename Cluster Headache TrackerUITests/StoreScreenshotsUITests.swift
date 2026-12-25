@@ -61,8 +61,13 @@ final class StoreScreenshotsUITests: XCTestCase {
         let end = app.webViews.buttons["End attack"]
         XCTAssertTrue(end.waitForExistence(timeout: 30))
         end.tap()
-        sleep(5)
-        closeSheet()
+        XCTAssertTrue(end.waitForNonExistence(timeout: 30), "The attack didn't end")
+        sleep(3)
+        // Ending it opens the questions about how it went: a fresh start skips them.
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.navigationBars["Headache Logs"].waitForExistence(timeout: 60), "No logs after starting again")
+        sleep(3)
         tab("New")
         XCTAssertTrue(app.webViews.staticTexts["Tap your pain level"].waitForExistence(timeout: 30))
         sleep(2)

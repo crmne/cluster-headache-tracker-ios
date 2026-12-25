@@ -75,6 +75,8 @@ jobs:
 
       - name: Take the screenshots
         working-directory: ios
+        env:
+          FAILURES_DIR: ${{ runner.temp }}/failures
         run: Scripts/store-screenshots.sh http://localhost:3078 "${{ steps.simulator.outputs.udid }}"
 
       - name: Run the unit tests and the signed-in tour
@@ -88,8 +90,10 @@ jobs:
               -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
               -only-testing:"Cluster Headache TrackerTests" \
               -only-testing:"Cluster Headache TrackerUITests/SignedInTourUITests" \
-              -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/tour.xcresult" -quiet
+              -parallel-testing-enabled NO -resultBundlePath "$RUNNER_TEMP/tour.xcresult" -quiet || failed=1
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/tour.xcresult"
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/tour.xcresult" --output-path "$RUNNER_TEMP/tour"
+          exit ${failed:-0}
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -98,4 +102,5 @@ jobs:
           path: |
             ios/fastlane/screenshots/en-US
             ${{ runner.temp }}/tour
+            ${{ runner.temp }}/failures
             ${{ runner.temp }}/rails.log

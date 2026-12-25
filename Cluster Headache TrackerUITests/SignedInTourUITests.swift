@@ -91,7 +91,7 @@ final class SignedInTourUITests: XCTestCase {
 
     @MainActor
     private func openLogDetail() {
-        let detailLink = app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", "·")).firstMatch
+        let detailLink = app.webViews.links.matching(NSPredicate(format: "label CONTAINS %@", "out of 10")).firstMatch
         guard detailLink.waitForExistence(timeout: 10) else {
             print("TOUR: no log link found\n\(app.webViews.firstMatch.debugDescription)")
             return
