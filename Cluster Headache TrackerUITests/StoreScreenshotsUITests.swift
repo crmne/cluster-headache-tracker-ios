@@ -56,9 +56,10 @@ final class StoreScreenshotsUITests: XCTestCase {
 
         app.open(URL(string: "clusterheadachetracker://current_attack")!)
         waitForPage(with: "Add notes or another medication")
-        // The page behind the sheet has a button to end the attack too, out of reach.
+        // The page behind the sheet has a button to end the attack too, a smaller one that
+        // XCUITest also takes for hittable.
         let ends = app.webViews.buttons.matching(NSPredicate(format: "label == %@", "End attack"))
-        let end = try XCTUnwrap(ends.allElementsBoundByIndex.last { $0.isHittable }, "No way to end the attack")
+        let end = try XCTUnwrap(ends.allElementsBoundByIndex.max { $0.frame.height < $1.frame.height }, "No way to end the attack")
         end.tap()
         XCTAssertTrue(element("Add notes or another medication").waitForNonExistence(timeout: 60), "The attack didn't end")
         sleep(3)
