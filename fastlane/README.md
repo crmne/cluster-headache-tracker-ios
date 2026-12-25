@@ -52,6 +52,12 @@ or "Dev"), never Xcode's generated "XC ..." names.
 - Export compliance: answered in the build (`ITSAppUsesNonExemptEncryption`
   is false: only the system's HTTPS).
 - Content rights: the app shows no third-party content.
+- Privacy policy URL: set it in App Privacy for each language, or "Add for
+  Review" refuses the version.
+- China mainland (App Compliance, required since December 2026): No to
+  "Security Assessment" (no end-to-end encrypted messaging, no AI-generated
+  content) and No to "AI Generated or Synthetic Content". Answer again if the
+  app ever gets either.
 
 ## App Privacy ("nutrition label")
 
@@ -86,7 +92,8 @@ bar). The one topic to declare is medical: people record their own
 medications and treatments, though the app gives no medical information or
 advice. Answer the medical or treatment question honestly as present but
 infrequent; answer No to Health or Wellness Topics (it recommends no
-self-care) and to every feature in step 1. App Store Connect computes 13+;
+self-care), to Dating and Relationships, and to every feature in step 1, shared
+location included. App Store Connect computes 13+;
 override it to 16+, the minimum age the privacy policy sets.
 
 ## Guidelines worth knowing
