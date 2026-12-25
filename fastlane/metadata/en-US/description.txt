@@ -1,9 +1,11 @@
-Cluster Headache Tracker is a free diary for cluster headaches, built by someone who has them. When an attack hits, one tap starts the clock. Later, when you can think again, add how bad it was and what helped.
+Cluster Headache Tracker is a free diary for cluster headaches, built by someone who has them. When an attack hits, tap how bad it is and the clock starts. Later, when you can think again, add what helped.
 
 LOG AN ATTACK IN ONE TAP
 • Start and end attacks with one tap, from the app, a widget, the Lock Screen, Siri, the Action button or Control Center
 • A Live Activity times the attack on the Lock Screen and in the Dynamic Island
-• Pain intensity from 1 to 10, triggers, notes, barometric pressure and photos
+• Tap again whenever the pain changes, and see how each attack rose and fell
+• Side of the head, triggers, notes, barometric pressure and photos
+• Shadows with one tap, kept apart from your attacks
 • Oxygen, triptans and any other medication as doses, with how well each one worked
 • Preventives on a schedule, with the doses still due today
 
@@ -20,7 +22,7 @@ BRING IT TO YOUR DOCTOR
 
 PRIVATE BY DESIGN
 • No email address needed, just a username and a password
-• Stored on servers in Germany, sent only over encrypted connections, with notes, triggers and medications encrypted in the database
+• Stored on servers in Germany, sent only over encrypted connections, with usernames, notes, triggers and medications encrypted in the database
 • No ads, no tracking, and your data is never sold
 • Delete your account and everything in it from the app at any time
 • Open source: anyone can read the code

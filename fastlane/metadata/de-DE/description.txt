@@ -1,9 +1,11 @@
-Cluster Headache Tracker ist ein kostenloses Tagebuch für Clusterkopfschmerz, entwickelt von jemandem, der selbst betroffen ist. Wenn eine Attacke kommt, startet ein Tipp die Uhr. Später, wenn Sie wieder klar denken können, tragen Sie nach, wie stark sie war und was geholfen hat.
+Cluster Headache Tracker ist ein kostenloses Tagebuch für Clusterkopfschmerz, entwickelt von jemandem, der selbst betroffen ist. Wenn eine Attacke kommt, tippen Sie an, wie stark sie ist, und die Uhr läuft. Später, wenn Sie wieder klar denken können, tragen Sie nach, was geholfen hat.
 
 ATTACKEN MIT EINEM TIPP ERFASSEN
 • Attacken mit einem Tipp starten und beenden: in der App, per Widget, auf dem Sperrbildschirm, mit Siri, der Aktionstaste oder im Kontrollzentrum
 • Eine Live-Aktivität misst die Attacke auf dem Sperrbildschirm und in der Dynamic Island
-• Schmerzstärke von 1 bis 10, Auslöser, Notizen, Luftdruck und Fotos
+• Tippen Sie erneut, wenn sich der Schmerz ändert, und sehen Sie den Verlauf jeder Attacke
+• Kopfseite, Auslöser, Notizen, Luftdruck und Fotos
+• Schatten mit einem Tipp, getrennt von Ihren Attacken
 • Sauerstoff, Triptane und alle anderen Medikamente als Einnahmen, mit ihrer Wirkung
 • Prophylaxe nach Plan, mit den Einnahmen, die heute noch fällig sind
 
@@ -20,7 +22,7 @@ FÜR DEN ARZTTERMIN
 
 DATENSCHUTZ VON ANFANG AN
 • Keine E-Mail-Adresse nötig, nur Benutzername und Passwort
-• Gespeichert auf Servern in Deutschland, übertragen nur verschlüsselt, Notizen, Auslöser und Medikamente auch in der Datenbank verschlüsselt
+• Gespeichert auf Servern in Deutschland, übertragen nur verschlüsselt, Benutzername, Notizen, Auslöser und Medikamente auch in der Datenbank verschlüsselt
 • Keine Werbung, kein Tracking, Ihre Daten werden nie verkauft
 • Konto mit allen Daten jederzeit in der App löschen
 • Open Source: Jeder kann den Quellcode lesen
