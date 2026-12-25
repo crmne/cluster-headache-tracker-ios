@@ -16,36 +16,34 @@ final class StoreScreenshotsUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    /// Light mode: an attack in progress, the logs, charts, treatment
-    /// effectiveness, a new log and the timeline.
+    /// Light mode: the attack screen, an attack in progress, the logs, charts,
+    /// medications and the timeline. The account comes with an attack in
+    /// progress; the attack screen only shows once that has ended, so it's last.
     @MainActor
     func testStoreScreenshots() throws {
         try launchSignedIn()
 
         app.open(URL(string: "clusterheadachetracker://current_attack")!)
-        XCTAssertTrue(app.webViews.staticTexts["Attack in progress"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.webViews.buttons["End attack"].waitForExistence(timeout: 30))
         sleep(2)
-        capture("1_current_attack")
+        capture("2_current_attack")
         closeSheet()
 
         tab("Logs")
         sleep(3)
-        scroll(2)
-        capture("2_logs")
+        capture("3_logs")
 
         tab("Charts")
         XCTAssertTrue(app.navigationBars["Charts"].waitForExistence(timeout: 30))
-        sleep(8)
-        scroll(4)
-        capture("3_charts")
-        scroll(3)
-        capture("4_treatment")
+        sleep(4)
+        capture("4_charts")
+        scroll(2)
+        capture("5_more_charts")
 
-        tab("New")
-        XCTAssertTrue(app.webViews.staticTexts["Pain Intensity"].waitForExistence(timeout: 30))
-        sleep(2)
-        capture("5_new_log")
-        closeSheet()
+        tab("Medications")
+        XCTAssertTrue(app.navigationBars["Medications"].waitForExistence(timeout: 30))
+        sleep(3)
+        capture("6_medications")
 
         tab("Logs")
         sleep(2)
@@ -56,19 +54,31 @@ final class StoreScreenshotsUITests: XCTestCase {
             sleep(1)
         }
         timeline.tap()
-        XCTAssertTrue(app.navigationBars["Timeline"].waitForExistence(timeout: 30))
-        sleep(4)
-        capture("6_timeline")
+        sleep(5)
+        capture("7_timeline")
+
+        app.open(URL(string: "clusterheadachetracker://current_attack")!)
+        let end = app.webViews.buttons["End attack"]
+        XCTAssertTrue(end.waitForExistence(timeout: 30))
+        end.tap()
+        sleep(5)
+        closeSheet()
+        tab("New")
+        XCTAssertTrue(app.webViews.staticTexts["Tap your pain level"].waitForExistence(timeout: 30))
+        sleep(2)
+        capture("1_start_attack")
     }
 
-    /// Run with the simulator in dark mode (`xcrun simctl ui <udid> appearance dark`).
+    /// Run with the simulator in dark mode (`xcrun simctl ui <udid> appearance dark`),
+    /// after the light run: the attack screen as it looks at night.
     @MainActor
     func testDarkModeScreenshot() throws {
         try launchSignedIn()
 
-        tab("Logs")
-        sleep(4)
-        capture("7_logs_dark")
+        tab("New")
+        XCTAssertTrue(app.webViews.staticTexts["Tap your pain level"].waitForExistence(timeout: 30))
+        sleep(2)
+        capture("8_start_attack_dark")
     }
 
     @MainActor

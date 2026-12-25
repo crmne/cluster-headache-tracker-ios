@@ -14,7 +14,8 @@ Connect by hand if you prefer.
   screenshots, the only sizes App Store Connect requires (it scales them
   down for smaller devices). They show the real app, taken in the simulator by
   `Scripts/store-screenshots.sh` from a local server holding a synthetic
-  account. Never take them from a real account.
+  account. The "Store screenshots" workflow does that on GitHub's Macs: run it
+  by hand and copy its images here. Never take them from a real account.
 
 ## Before each submission
 
@@ -64,7 +65,7 @@ advertising. Answer "Yes, we collect data" and declare:
 | User Content › Other User Content | Yes | No | App Functionality, Other (product feedback) | Free-text notes, feedback survey answers |
 | Identifiers › User ID | Yes | No | App Functionality | The username |
 | Usage Data › Product Interaction | No | No | Analytics | Page views counted by our self-hosted Plausible, without cookies or stored IP addresses |
-| Diagnostics › Other Diagnostic Data | Yes | No | App Functionality | Server error reports to our self-hosted Bugsink: the failed request, the account number and username; a failed save can include its health details |
+| Diagnostics › Other Diagnostic Data | Yes | No | App Functionality | Server error reports to our self-hosted Bugsink: the failed request and the account number, never the username; a failed save can include its health details |
 | Diagnostics › Crash Data | No | No | App Functionality | Crash and hang reports from the app to the same Bugsink: the stack trace and technical details such as the app version, device model, iOS version and free memory, without the username, health data, screen content or IP address |
 
 Not collected: contact info (no email, name or phone), location, financial
