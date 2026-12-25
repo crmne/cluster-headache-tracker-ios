@@ -34,8 +34,8 @@ The native shell should reflect the existing signed-in product structure:
 1. Logs
 2. Charts
 3. New
-4. Account
-5. Feedback
+4. Medications
+5. Account
 
 The tab bar is native. Each tab owns its own Hotwire `Navigator`.
 

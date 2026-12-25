@@ -39,7 +39,7 @@ struct NativeShellTests {
     }
 
     @Test func tabsCoverTheSignedInWebNavigation() {
-        #expect(AppTabs.all.map(\.id) == ["logs", "charts", "new", "account", "feedback"])
+        #expect(AppTabs.all.map(\.id) == ["logs", "charts", "new", "medications", "account"])
         #expect(AppTabs.newTabIndex == 2)
     }
 

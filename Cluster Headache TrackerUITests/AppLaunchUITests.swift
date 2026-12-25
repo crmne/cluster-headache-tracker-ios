@@ -15,7 +15,7 @@ final class AppLaunchUITests: XCTestCase {
 
         let tabBar = app.tabBars.firstMatch
         XCTAssertTrue(tabBar.waitForExistence(timeout: 30))
-        for title in ["Logs", "Charts", "New", "Account", "Feedback"] {
+        for title in ["Logs", "Charts", "New", "Medications", "Account"] {
             XCTAssertTrue(tabBar.buttons[title].exists, "Missing tab \(title)")
         }
 

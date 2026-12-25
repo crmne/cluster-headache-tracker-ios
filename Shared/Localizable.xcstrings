@@ -391,29 +391,6 @@
         }
       }
     },
-    "Feedback": {
-      "comment": "Tab title for the feedback screen",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feedback"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opiniones"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feedback"
-          }
-        }
-      }
-    },
     "Headache Report": {
       "comment": "Default print job name",
       "localizations": {
@@ -502,6 +479,29 @@
           "stringUnit": {
             "state": "translated",
             "value": "Registro"
+          }
+        }
+      }
+    },
+    "Medications": {
+      "comment": "Tab title for the medications screen",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medikamente"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medicamentos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farmaci"
           }
         }
       }

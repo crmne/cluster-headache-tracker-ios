@@ -29,16 +29,16 @@ enum AppTabs {
                 url: AppConfig.logsURL
             ),
             HotwireTab(
+                id: "medications",
+                title: String(localized: "Medications", comment: "Tab title for the medications screen"),
+                image: UIImage(systemName: "pills"),
+                url: AppConfig.medicationsURL
+            ),
+            HotwireTab(
                 id: "account",
                 title: String(localized: "Account", comment: "Tab title for account settings"),
                 image: UIImage(systemName: "person.crop.circle"),
                 url: AppConfig.settingsURL
-            ),
-            HotwireTab(
-                id: "feedback",
-                title: String(localized: "Feedback", comment: "Tab title for the feedback screen"),
-                image: UIImage(systemName: "bubble.left.and.text.bubble.right"),
-                url: AppConfig.feedbackURL
             ),
         ]
     }

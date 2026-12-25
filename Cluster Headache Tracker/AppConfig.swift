@@ -41,8 +41,8 @@ enum AppConfig {
         baseURL.appendingPathComponent("settings")
     }
 
-    static var feedbackURL: URL {
-        baseURL.appendingPathComponent("feedback")
+    static var medicationsURL: URL {
+        baseURL.appendingPathComponent("medications")
     }
 
     static var signInURL: URL {
