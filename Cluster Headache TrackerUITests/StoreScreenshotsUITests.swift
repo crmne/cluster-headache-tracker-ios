@@ -117,7 +117,7 @@ final class StoreScreenshotsUITests: XCTestCase {
             fill(usernameField, with: username)
             XCTAssertEqual(usernameField.value as? String, username, "The username didn't stick")
             let passwordField = app.webViews.secureTextFields.firstMatch
-            passwordField.tap()
+            focus(passwordField)
             passwordField.typeText(password)
             app.webViews.buttons["Sign in"].firstMatch.tap()
             XCTAssertTrue(signInSheet.waitForNonExistence(timeout: 60), "Didn't get past signing in")
@@ -131,7 +131,7 @@ final class StoreScreenshotsUITests: XCTestCase {
     @MainActor
     private func fill(_ field: XCUIElement, with text: String) {
         for _ in 0 ..< 3 {
-            field.tap()
+            focus(field)
             let current = (field.value as? String) ?? ""
             if !current.isEmpty {
                 field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
@@ -139,6 +139,18 @@ final class StoreScreenshotsUITests: XCTestCase {
             field.typeText(text)
             if field.value as? String == text { return }
             sleep(1)
+        }
+    }
+
+    /// Taps a web field until it has the keyboard: typing before that fails the test.
+    @MainActor
+    private func focus(_ field: XCUIElement) {
+        for _ in 0 ..< 5 {
+            field.tap()
+            for _ in 0 ..< 3 {
+                if field.value(forKey: "hasKeyboardFocus") as? Bool == true { return }
+                sleep(1)
+            }
         }
     }
 
